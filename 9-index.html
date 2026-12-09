@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F1419">
+<title>Pergunte ao MUNDO</title>
+<style>
+:root{--bg:#161D24;--deep:#0F1419;--card:#212C36;--wash:#2A3742;--line:#35434F;--ink:#E8ECEE;--soft:#A7B2BA;--t:#19B5A5;--on:#0B2E2A;--warn:#F2B84B;--bad:#F07A6E}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{background:var(--deep);padding:max(16px,env(safe-area-inset-top)) 18px 18px;border-radius:0 0 24px 24px}
+h1{margin:0;font-size:25px;font-weight:650}
+.sub{color:var(--soft);font-size:14px;margin-top:2px}
+.demo{background:var(--wash);border:1px dashed var(--warn);color:var(--warn);font-size:13px;border-radius:10px;padding:6px 10px;margin-top:10px}
+main{padding:16px 16px 90px;max-width:560px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--t);border-radius:16px;padding:16px;margin-bottom:14px}
+.card.al{border-top-color:var(--warn)}
+h2{margin:0 0 10px;font-size:18px;font-weight:600}
+h3{margin:14px 0 6px;font-size:15px;font-weight:600;color:var(--soft)}
+label{display:block;font-size:13px;color:var(--soft);margin:10px 0 4px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+input:focus,textarea:focus{outline:2px solid var(--t)}
+textarea{min-height:70px;resize:vertical}
+button{font:inherit;cursor:pointer;border-radius:10px;padding:11px 14px;border:1px solid var(--soft);background:transparent;color:var(--ink);min-height:44px}
+button.p{background:var(--t);border-color:var(--t);color:var(--on);font-weight:650}
+button.g{border-color:var(--line);color:var(--soft)}
+button.sm{min-height:36px;padding:7px 10px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tit{font-weight:650;font-size:17px}
+.why{color:var(--soft);font-size:14px;margin:4px 0 10px}
+.note{font-size:13px;color:var(--soft)}
+.bad{color:var(--bad)}.good{color:var(--t)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--deep);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px max(10px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0}
+nav button{border:0;min-height:48px;color:var(--soft);background:none;border-radius:14px;font-size:14px;padding:8px 2px}
+nav button[aria-current=page]{background:var(--t);color:var(--on);font-weight:650}
+.hide{display:none}
+.tag{display:inline-block;font-size:12px;border-radius:99px;padding:2px 9px;background:var(--wash);color:var(--t);margin-right:6px}
+.tag.w{color:var(--warn)}
+.tag.b{color:var(--bad)}
+.stage{border-top:1px solid var(--line);padding:10px 0}
+.stage .m{color:var(--soft);font-size:14px}
+.proof{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px;margin-top:8px}
+.bar{height:10px;border-radius:99px;background:var(--wash);overflow:hidden;margin:6px 0 10px}
+.bar i{display:block;height:100%;background:var(--t)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--t);color:var(--on);padding:10px 16px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%}
+#toast.on{opacity:1}
+.legal{background:var(--wash);border:1px solid var(--bad);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--bad);margin-bottom:14px}
+
+.msg{max-width:88%;padding:10px 12px;border-radius:14px;margin:8px 0;white-space:pre-wrap;font-size:15px}.me{background:var(--t);color:var(--on);margin-left:auto}.bot{background:var(--wash);border:1px solid var(--line)}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chips button{min-height:36px;padding:6px 10px;font-size:14px;border-radius:99px}select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+</style>
+</head>
+<body>
+<header><h1>Pergunte ao MUNDO</h1><div class="sub">Seu assistente de negócio, em português</div><div class="demo">SIMULAÇÃO: não é uma IA de verdade. Responde com regras simples usando os números que você digita. É ajuda para decidir, não garantia.</div><div id="exb" class="demo hide" style="margin-top:6px">Exemplo com dados fictícios (Confeitaria Doce Maré).</div></header>
+<main>
+<section id="t-chat">
+<div class="card"><div id="log"><div class="msg bot">Oi! Eu sou o assistente do MUNDO (simulação por regras). Preencha "Meus números" e me pergunte, por exemplo: como aumento as vendas?</div></div>
+<div class="chips" id="chips"></div>
+<div class="row"><input id="q" placeholder="Digite sua pergunta" style="flex:1"><button class="p" id="send">Enviar</button></div></div>
+</section>
+<section id="t-dados" class="hide">
+<div class="card"><h2>Meus números</h2><p class="note">Ficam só neste aparelho. Pode deixar em branco o que não souber.</p>
+<label>Nome do negócio</label><input id="d-nome">
+<div class="grid"><div><label>Vendas do mês (R$)</label><input id="d-vend" inputmode="decimal"></div><div><label>Meta do mês (R$)</label><input id="d-meta" inputmode="decimal"></div>
+<div><label>Gastos do mês (R$)</label><input id="d-gast" inputmode="decimal"></div><div><label>A receber de clientes (R$)</label><input id="d-rec" inputmode="decimal"></div>
+<div><label>Clientes que compraram no mês</label><input id="d-cli" inputmode="numeric"></div><div><label>Clientes sumidos (+30 dias)</label><input id="d-sum" inputmode="numeric"></div>
+<div><label>Posts por semana</label><input id="d-post" inputmode="numeric"></div><div><label>Atende por WhatsApp? (sim/não)</label><select id="d-zap"><option value="">escolha</option><option>sim</option><option>não</option></select></div></div>
+<div class="row" style="margin-top:12px"><button class="p" id="d-save">Salvar</button><button class="g" id="d-ex">Ver exemplo</button><button class="g" id="d-clr">Apagar meus dados</button></div></div>
+</section>
+<section id="t-como" class="hide"><div class="card"><h2>Como funciona</h2><p class="note">O assistente lê os números que você digitou e responde com regras que a gente escreveu (vendas, cobrança, clientes sumidos, caixa, plano de 30 dias, posts). Não usa internet nem IA paga, e nada sai do seu aparelho.<br><br>Não conhece o seu negócio além dos números. Use como ideia para decidir, não como garantia de resultado.<br><br>Mais para frente, quando entrar receita, dá para trocar por uma IA de verdade no mesmo lugar.</p></div></section>
+</main>
+<nav style="grid-template-columns:repeat(3,1fr)"><button data-t="chat" aria-current="page">Perguntar</button><button data-t="dados">Meus números</button><button data-t="como">Como funciona</button></nav>
+<div id="toast"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var EX=false,KEY='pergunte.v1';try{EX=localStorage.getItem('pergunte.mode')==='ex'}catch(e){}
+var F=['nome','vend','meta','gast','rec','cli','sum','post','zap'];
+var EXD={nome:'Confeitaria Doce Maré',vend:'4200',meta:'6000',gast:'2300',rec:'650',cli:'38',sum:'14',post:'2',zap:'sim'};
+var D={};try{D=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+if(EX)D=EXD;
+function num(s){var v=parseFloat(String(s||'').replace(/\./g,'').replace(',','.'));return isNaN(v)?null:v}
+function R(n){return 'R$ '+(Math.round(n*100)/100).toLocaleString('pt-BR',{maximumFractionDigits:2})}
+function toast(t){var e=$('toast');e.textContent=t;e.className='on';setTimeout(function(){e.className=''},2000)}
+function fillForm(){F.forEach(function(k){$('d-'+k).value=D[k]||''});$('exb').classList.toggle('hide',!EX)}
+function need(k,msg){return num(D[k])===null?msg:null}
+var RULES=[
+ {k:['vend','aument','fatur','cresc','sell','sale','increase','revenue','grow'],c:'Como aumento as vendas?',f:function(){
+  var o=['Três coisas que costumam funcionar para vender mais, começando pelo mais barato:'];
+  var s=num(D.sum);o.push('1. Chamar quem sumiu'+(s?' ('+s+' cliente'+(s>1?'s':'')+' parado'+(s>1?'s':'')+')':'')+': uma mensagem curta no WhatsApp perguntando se quer repetir o pedido.');
+  var p=num(D.post);o.push('2. Postar com regularidade'+(p!==null?' (hoje: '+p+' por semana; tente subir 1)':'')+', sempre com um convite para chamar no WhatsApp.');
+  o.push('3. Oferecer um combo ou o item mais vendido junto com o pedido.');
+  var v=num(D.vend),m=num(D.meta);if(v!==null&&m){o.push('Hoje você está em '+Math.round(v/m*100)+'% da meta ('+R(v)+' de '+R(m)+'); faltam '+R(Math.max(m-v,0))+'.')}
+  return o.join('\n')}},
+ {k:['dev','cobr','receb','atras','fiado','owe','collect','debt','unpaid'],c:'Quem devo cobrar?',f:function(){
+  var r=num(D.rec);if(r===null)return 'Preencha "A receber de clientes" em Meus números e eu digo o valor. Dica: cobre educadamente e cedo, com o valor e a data combinada.';
+  if(r===0)return 'Você não tem nada a receber. Ótimo!';
+  return 'Você tem '+R(r)+' a receber. Cobre hoje, uma pessoa por vez, com educação: "Oi! Passando para lembrar do pagamento de R$ X combinado para [data]. Quer que eu mande o Pix?". Quem pagar em dia, agradeça.'}},
+ {k:['caixa','lucro','sobr','gasto','dinheiro','despesa','cash','profit','expense','money'],c:'Como está meu caixa?',f:function(){
+  var v=num(D.vend),g=num(D.gast);if(v===null||g===null)return 'Preciso de "Vendas do mês" e "Gastos do mês" em Meus números.';
+  var l=v-g;return 'Entrou '+R(v)+' e saiu '+R(g)+'. Sobra '+R(l)+(l<0?' (negativo: veja o que dá para cortar).':' ('+Math.round(l/Math.max(v,1)*100)+'% do que vendeu).')+'\nLembrete: é uma conta simples, não substitui contador.'}},
+ {k:['sumi','inativ','volt','reativ','parad','gone','quiet','inactive','back'],c:'Clientes sumidos',f:function(){
+  var s=num(D.sum);return (s?'Você tem '+s+' cliente(s) parado(s). ':'')+'Mande para cada um: "Oi, [nome]! Faz um tempo que não nos vemos. Preparei uma novidade que combina com você. Quer ver?". Um por vez, sem pressão.'}},
+ {k:['plano','30','60','90','dias','semana','plan','week'],c:'Plano de 30 dias',f:function(){
+  return 'Plano simples de 30 dias:\nSemana 1: cobrar o que está a receber e chamar os clientes sumidos.\nSemana 2: postar 3 vezes, sempre com convite para o WhatsApp.\nSemana 3: criar um combo ou promoção do item mais vendido.\nSemana 4: olhar os números e repetir o que deu mais resultado.'}},
+ {k:['post','instagram','divulg','conteu','marketing','rede','content','social','publish'],c:'O que postar?',f:function(){
+  return 'Ideias de post: bastidor de como você faz, cliente satisfeito (com permissão), antes e depois, pergunta que as pessoas sempre fazem. Termine sempre com "chame no WhatsApp". Anote o que rendeu mais e repita.'}},
+ {k:['whats','atend','respost','mensagem','answer','reply','message'],c:'Atender melhor no WhatsApp',f:function(){
+  return 'Use mensagem de saudação, de ausência e respostas rápidas (preço, horário, endereço). Dá para montar tudo no módulo "Atendente no WhatsApp" do MUNDO.'}}
+];
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function answer(q){
+  var n=norm(q),best=null,sc=0;
+  RULES.forEach(function(r){var c=0;r.k.forEach(function(w){if(n.indexOf(w)>-1)c++});if(c>sc){sc=c;best=r}});
+  if(!best)return 'Ainda não sei responder isso (sou uma simulação por regras). Tente perguntar sobre: vendas, cobrança, caixa, clientes sumidos, plano de 30 dias ou posts.';
+  return best.f()}
+function add(cls,t){var d=document.createElement('div');d.className='msg '+cls;d.textContent=t;$('log').appendChild(d);d.scrollIntoView({block:'nearest'})}
+function ask(q){q=q.trim();if(!q)return;add('me',q);add('bot',answer(q));$('q').value=''}
+$('send').onclick=function(){ask($('q').value)};
+$('q').onkeydown=function(e){if(e.key==='Enter')ask($('q').value)};
+RULES.forEach(function(r){var b=document.createElement('button');b.textContent=r.c;b.onclick=function(){ask(r.c)};$('chips').appendChild(b)});
+$('d-save').onclick=function(){if(EX){toast('Saia do exemplo para salvar os seus');return}F.forEach(function(k){D[k]=$('d-'+k).value.trim()});try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}toast('Salvo neste aparelho')};
+$('d-ex').onclick=function(){if(EX){try{localStorage.setItem('pergunte.mode','')}catch(e){}}else{try{localStorage.setItem('pergunte.mode','ex')}catch(e){}}location.reload()};
+$('d-clr').onclick=function(){if(confirm('Apagar seus números deste aparelho?')){try{localStorage.removeItem(KEY);localStorage.setItem('pergunte.mode','')}catch(e){}location.reload()}};
+if(EX)$('d-ex').textContent='Sair do exemplo';
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){document.querySelectorAll('nav button').forEach(function(x){x.removeAttribute('aria-current')});b.setAttribute('aria-current','page');['chat','dados','como'].forEach(function(v){$('t-'+v).classList.toggle('hide',v!==b.dataset.t)})}});
+fillForm();
+})();
+</script>
+<script>
+var DICT={
+"Pergunte ao MUNDO":["Ask MUNDO","Pregúntale a MUNDO"],
+"Seu assistente de negócio, em português":["Your business assistant","Tu asistente de negocio"],
+"SIMULAÇÃO: não é uma IA de verdade. Responde com regras simples usando os números que você digita. É ajuda para decidir, não garantia.":["SIMULATION: not a real AI. It answers with simple rules using the numbers you type. It's help to decide, not a guarantee.","SIMULACIÓN: no es una IA de verdad. Responde con reglas simples usando los números que escribes. Es ayuda para decidir, no una garantía."],
+"Exemplo com dados fictícios (Confeitaria Doce Maré).":["Sample with fictitious data (Confeitaria Doce Maré).","Ejemplo con datos ficticios (Confeitaria Doce Maré)."],
+"Oi! Eu sou o assistente do MUNDO (simulação por regras). Preencha \"Meus números\" e me pergunte, por exemplo: como aumento as vendas?":["Hi! I'm the MUNDO assistant (rule-based simulation). Fill in \"My numbers\" and ask me, for example: how do I increase sales?","¡Hola! Soy el asistente de MUNDO (simulación por reglas). Completa \"Mis números\" y pregúntame, por ejemplo: ¿cómo aumento las ventas?"],
+"Digite sua pergunta":["Type your question","Escribe tu pregunta"],
+"Enviar":["Send","Enviar"],
+"Meus números":["My numbers","Mis números"],
+"Ficam só neste aparelho. Pode deixar em branco o que não souber.":["They stay only on this device. Leave blank what you don't know.","Quedan solo en este aparato. Puedes dejar en blanco lo que no sepas."],
+"Nome do negócio":["Business name","Nombre del negocio"],
+"Vendas do mês (R$)":["Month's sales (R$)","Ventas del mes (R$)"],
+"Meta do mês (R$)":["Month's goal (R$)","Meta del mes (R$)"],
+"Gastos do mês (R$)":["Month's expenses (R$)","Gastos del mes (R$)"],
+"A receber de clientes (R$)":["To receive from clients (R$)","Por cobrar de clientes (R$)"],
+"Clientes que compraram no mês":["Clients who bought this month","Clientes que compraron en el mes"],
+"Clientes sumidos (+30 dias)":["Gone-quiet clients (+30 days)","Clientes inactivos (+30 días)"],
+"Posts por semana":["Posts per week","Posts por semana"],
+"Atende por WhatsApp? (sim/não)":["Do you serve on WhatsApp? (yes/no)","¿Atiendes por WhatsApp? (sí/no)"],
+"escolha":["choose","elige"],
+"sim":["yes","sí"],
+"não":["no","no"],
+"Salvar":["Save","Guardar"],
+"Ver exemplo":["See a sample","Ver un ejemplo"],
+"Apagar meus dados":["Delete my data","Borrar mis datos"],
+"Como funciona":["How it works","Cómo funciona"],
+"O assistente lê os números que você digitou e responde com regras que a gente escreveu (vendas, cobrança, clientes sumidos, caixa, plano de 30 dias, posts). Não usa internet nem IA paga, e nada sai do seu aparelho.":["The assistant reads the numbers you typed and answers with rules we wrote (sales, collections, gone-quiet clients, cash, 30-day plan, posts). It doesn't use the internet or paid AI, and nothing leaves your device.","El asistente lee los números que escribiste y responde con reglas que escribimos (ventas, cobros, clientes inactivos, caja, plan de 30 días, posts). No usa internet ni IA paga, y nada sale de tu aparato."],
+"Não conhece o seu negócio além dos números. Use como ideia para decidir, não como garantia de resultado.":["It doesn't know your business beyond the numbers. Use it as an idea to decide, not as a guarantee of results.","No conoce tu negocio más allá de los números. Úsalo como idea para decidir, no como garantía de resultados."],
+"Mais para frente, quando entrar receita, dá para trocar por uma IA de verdade no mesmo lugar.":["Later on, when revenue comes in, it can be swapped for a real AI in the same place.","Más adelante, cuando entre dinero, se puede cambiar por una IA de verdad en el mismo lugar."],
+"Perguntar":["Ask","Preguntar"],
+"Como aumento as vendas?":["How do I increase sales?","¿Cómo aumento las ventas?"],
+"Quem devo cobrar?":["Who should I collect from?","¿A quién debo cobrar?"],
+"Como está meu caixa?":["How's my cash?","¿Cómo está mi caja?"],
+"Clientes sumidos":["Gone-quiet clients","Clientes inactivos"],
+"Plano de 30 dias":["30-day plan","Plan de 30 días"],
+"O que postar?":["What to post?","¿Qué publicar?"],
+"Atender melhor no WhatsApp":["Serve better on WhatsApp","Atender mejor por WhatsApp"],
+"Saia do exemplo para salvar os seus":["Exit the sample to save your own","Sal del ejemplo para guardar los tuyos"],
+"Salvo neste aparelho":["Saved on this device","Guardado en este aparato"],
+"Apagar seus números deste aparelho?":["Delete your numbers from this device?","¿Borrar tus números de este aparato?"],
+"Ainda não sei responder isso (sou uma simulação por regras). Tente perguntar sobre: vendas, cobrança, caixa, clientes sumidos, plano de 30 dias ou posts.":["I don't know how to answer that yet (I'm a rule-based simulation). Try asking about: sales, collections, cash, gone-quiet clients, 30-day plan or posts.","Aún no sé responder eso (soy una simulación por reglas). Intenta preguntar sobre: ventas, cobros, caja, clientes inactivos, plan de 30 días o posts."],
+"Preencha \"A receber de clientes\" em Meus números e eu digo o valor. Dica: cobre educadamente e cedo, com o valor e a data combinada.":["Fill in \"To receive from clients\" in My numbers and I'll tell you the amount. Tip: collect politely and early, with the amount and the agreed date.","Completa \"Por cobrar de clientes\" en Mis números y te digo el valor. Consejo: cobra amablemente y temprano, con el valor y la fecha acordada."],
+"Você não tem nada a receber. Ótimo!":["You have nothing to receive. Great!","No tienes nada por cobrar. ¡Genial!"],
+"Preciso de \"Vendas do mês\" e \"Gastos do mês\" em Meus números.":["I need \"Month's sales\" and \"Month's expenses\" in My numbers.","Necesito \"Ventas del mes\" y \"Gastos del mes\" en Mis números."],
+"3. Oferecer um combo ou o item mais vendido junto com o pedido.":["3. Offer a combo or the best-selling item together with the order.","3. Ofrece un combo o el artículo más vendido junto con el pedido."],
+"Ideias de post: bastidor de como você faz, cliente satisfeito (com permissão), antes e depois, pergunta que as pessoas sempre fazem. Termine sempre com \"chame no WhatsApp\". Anote o que rendeu mais e repita.":["Post ideas: behind the scenes of how you make it, happy client (with permission), before and after, a question people always ask. Always end with \"message me on WhatsApp\". Write down what worked best and repeat it.","Ideas de post: detrás de cámaras de cómo lo haces, cliente satisfecho (con permiso), antes y después, pregunta que la gente siempre hace. Termina siempre con \"escríbeme por WhatsApp\". Anota lo que más rindió y repite."],
+"Use mensagem de saudação, de ausência e respostas rápidas (preço, horário, endereço). Dá para montar tudo no módulo \"Atendente no WhatsApp\" do MUNDO.":["Use a greeting message, an away message and quick replies (price, hours, address). You can build it all in MUNDO's \"WhatsApp attendant\" module.","Usa mensaje de saludo, de ausencia y respuestas rápidas (precio, horario, dirección). Puedes armar todo en el módulo \"Atendente en WhatsApp\" de MUNDO."]
+};
+var RULES=[
+[/^1\. Chamar quem sumiu/,["1. Call those who went quiet","1. Llama a los que se alejaron"]],
+[/\((\d+) clientes? parados?\)/,["($1 gone-quiet client(s))","($1 cliente(s) inactivo(s))"]],
+[/: uma mensagem curta no WhatsApp perguntando se quer repetir o pedido\./,[": a short WhatsApp message asking if they want to reorder.",": un mensaje corto por WhatsApp preguntando si quieren repetir el pedido."]],
+[/^2\. Postar com regularidade/,["2. Post regularly","2. Publica con regularidad"]],
+[/\(hoje: (\d+) por semana; tente subir 1\)/,["(today: $1 per week; try adding 1)","(hoy: $1 por semana; intenta subir 1)"]],
+[/, sempre com um convite para chamar no WhatsApp\./,[", always with an invitation to message you on WhatsApp.",", siempre con una invitación a escribirte por WhatsApp."]],
+[/^Hoje você está em (\d+)% da meta \((.+) de (.+)\); faltam (.+)\.$/,["Today you are at $1% of the goal ($2 of $3); $4 to go.","Hoy estás en $1% de la meta ($2 de $3); faltan $4."]],
+[/^Você tem (.+) a receber\. Cobre hoje, uma pessoa por vez, com educação: "Oi! Passando para lembrar do pagamento de R\$ X combinado para \[data\]\. Quer que eu mande o Pix\?"\. Quem pagar em dia, agradeça\.$/,["You have $1 to receive. Collect today, one person at a time, politely: \"Hi! Just a reminder about the payment of R$ X agreed for [date]. Want me to send the Pix?\". Whoever pays on time, thank them.","Tienes $1 por cobrar. Cobra hoy, una persona por vez, amablemente: \"¡Hola! Te recuerdo el pago de R$ X acordado para [fecha]. ¿Quieres que te mande el Pix?\". A quien pague a tiempo, agradécele."]],
+[/^Entrou (.+) e saiu (.+)\. Sobra /,["In: $1, out: $2. Left: ","Entró $1 y salió $2. Quedan "]],
+[/^\(negativo: veja o que dá para cortar\)\.$/,["(negative: see what you can cut).","(negativo: mira qué puedes cortar)."]],
+[/^\((\d+)% do que vendeu\)\.$/,["($1% of what you sold).","($1% de lo que vendiste)."]],
+[/\nLembrete: é uma conta simples, não substitui contador\.$/,["\nReminder: it's a simple tally, no substitute for an accountant.","\nRecordatorio: es una cuenta simple, no sustituye a un contador."]],
+[/^Você tem (\d+) cliente\(s\) parado\(s\)\. /,["You have $1 gone-quiet client(s). ","Tienes $1 cliente(s) inactivo(s). "]],
+[/^Mande para cada um: "Oi, \[nome\]! Faz um tempo que não nos vemos\. Preparei uma novidade que combina com você\. Quer ver\?"\. Um por vez, sem pressão\.$/,["Send each one: \"Hi, [name]! It's been a while. I made something new that suits you. Want to see it?\". One at a time, no pressure.","Envía a cada uno: \"¡Hola, [nombre]! Hace tiempo que no nos vemos. Preparé una novedad que va contigo. ¿Quieres verla?\". Uno por vez, sin presión."]],
+[/^Plano simples de 30 dias:\n/,["Simple 30-day plan:\n","Plan simple de 30 días:\n"]],
+[/^Semana 1: cobrar o que está a receber e chamar os clientes sumidos\.$/m,["Week 1: collect what's owed and call the gone-quiet clients.","Semana 1: cobra lo pendiente y llama a los clientes inactivos."]],
+[/^Semana 2: postar 3 vezes, sempre com convite para o WhatsApp\.$/m,["Week 2: post 3 times, always inviting to WhatsApp.","Semana 2: publica 3 veces, siempre invitando a WhatsApp."]],
+[/^Semana 3: criar um combo ou promoção do item mais vendido\.$/m,["Week 3: create a combo or promotion of the best-selling item.","Semana 3: crea un combo o promoción del artículo más vendido."]],
+[/^Semana 4: olhar os números e repetir o que deu mais resultado\.$/m,["Week 4: look at the numbers and repeat what worked best.","Semana 4: mira los números y repite lo que más funcionó."]]
+];
+
+(function(){
+if(window.__mI18n)return;window.__mI18n=1;
+var LANG="";
+try{LANG=localStorage.getItem("mundo-lang")||""}catch(e){}
+if(LANG!=="pt"&&LANG!=="en"&&LANG!=="es"){LANG=(navigator.language||"pt").slice(0,2).toLowerCase();if(LANG!=="pt"&&LANG!=="es")LANG="en"}
+var LI=(LANG==="en")?0:1;
+var LOCALE={pt:"pt-BR",en:"en-US",es:"es-ES"}[LANG];
+function tr(s){if(LANG==="pt"||s==null)return s;s=String(s);var d=DICT[s];if(d)return d[LI];
+ for(var i=0;i<RULES.length;i++){var re=RULES[i][0];re.lastIndex=0;if(re.test(s)){re.lastIndex=0;s=s.replace(re,RULES[i][1][LI]);if(DICT[s])return DICT[s][LI]}}
+ return s}
+function trUrl(u){var m=/^(https?:\/\/wa\.me\/\d+\?text=)([\s\S]*)$/.exec(u||"");if(!m)return u;try{return m[1]+encodeURIComponent(tr(decodeURIComponent(m[2])))}catch(e){return u}}
+if(LANG!=="pt"){
+ var DP=Date.prototype,NP=Number.prototype,_td=DP.toLocaleDateString,_ts=DP.toLocaleString,_ns=NP.toLocaleString;
+ DP.toLocaleDateString=function(l,o){return _td.call(this,l==="pt-BR"?LOCALE:(l||LOCALE),o)};
+ DP.toLocaleString=function(l,o){return _ts.call(this,l==="pt-BR"?LOCALE:(l||LOCALE),o)};
+ NP.toLocaleString=function(l,o){return _ns.call(this,l==="pt-BR"?LOCALE:(l||LOCALE),o)};
+ var _cf=window.confirm,_pr=window.prompt,_al=window.alert,_op=window.open;
+ window.confirm=function(m){return _cf.call(window,tr(m))};
+ window.prompt=function(m,d){return _pr.call(window,tr(m),d)};
+ window.alert=function(m){return _al.call(window,tr(m))};
+ window.open=function(u,t,f){return _op.call(window,trUrl(u),t,f)};
+ if(navigator.clipboard&&navigator.clipboard.writeText){var _cw=navigator.clipboard.writeText.bind(navigator.clipboard);navigator.clipboard.writeText=function(t){return _cw(tr(t))}}
+}
+function trEl(e){
+ if(e.nodeType===3){var t=e.nodeValue,tt=t.replace(/^\s+|\s+$/g,"");if(!tt)return;var r=tr(tt);if(r!==tt)e.nodeValue=t.replace(tt,r);return}
+ if(e.nodeType!==1)return;
+ var tag=e.tagName;
+ if(tag==="SCRIPT"||tag==="STYLE"||tag==="NOSCRIPT")return;
+ if(tag==="OPTION"&&!e.hasAttribute("value"))e.setAttribute("value",e.textContent);
+ if(e.hasAttribute("placeholder")){var p=e.getAttribute("placeholder"),rp=tr(p);if(rp!==p)e.setAttribute("placeholder",rp)}
+ if(e.hasAttribute("title")){var ti=e.getAttribute("title"),rt=tr(ti);if(rt!==ti)e.setAttribute("title",rt)}
+ if(e.hasAttribute("aria-label")){var a=e.getAttribute("aria-label"),ra=tr(a);if(ra!==a)e.setAttribute("aria-label",ra)}
+ if(e.hasAttribute("href")){var h=e.getAttribute("href"),rh=trUrl(h);if(rh!==h)e.setAttribute("href",rh)}
+ if(tag==="INPUT"||tag==="TEXTAREA"){var v=e.value,dv=DICT[v];if(dv)e.value=dv[LI]}
+ var kids=e.childNodes;for(var i=0;i<kids.length;i++)trEl(kids[i]);
+}
+function trAll(){if(LANG==="pt")return;trEl(document.documentElement);var t=tr(document.title);if(t!==document.title)document.title=t}
+if(typeof MutationObserver!=="undefined"){var obs=new MutationObserver(function(ms){if(LANG==="pt")return;for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==="characterData")trEl(m.target);else if(m.addedNodes)for(var j=0;j<m.addedNodes.length;j++)trEl(m.addedNodes[j])}});obs.observe(document.documentElement,{subtree:true,childList:true,characterData:true})}
+trAll();
+try{
+ var st=document.createElement("style");st.textContent=".mundo-langs{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.mundo-langs button{min-height:32px;padding:4px 12px;font-size:13px;border-radius:99px;border:1px solid var(--soft,#A7B2BA);background:transparent;color:var(--soft,#A7B2BA);cursor:pointer}.mundo-langs button.on{background:var(--t,#19B5A5);border-color:var(--t,#19B5A5);color:var(--on,#0B2E2A);font-weight:650}";document.head.appendChild(st);
+ var hd=document.querySelector("header");
+ if(hd){var bar=document.createElement("div");bar.className="mundo-langs";
+  [["pt","Português"],["en","English"],["es","Español"]].forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x[1];if(x[0]===LANG)b.className="on";b.onclick=function(){try{localStorage.setItem("mundo-lang",x[0])}catch(e){}location.reload()};bar.appendChild(b)});
+  hd.appendChild(bar)}
+ document.documentElement.lang=(LANG==="pt")?"pt-BR":LANG;
+}catch(e){}
+})();
+
+</script>
+</body>
+</html>
